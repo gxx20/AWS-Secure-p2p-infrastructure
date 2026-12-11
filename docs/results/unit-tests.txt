@@ -1,0 +1,13 @@
+test_catalogue_powershell_et_lecture_binaire (test_projet.PartageLocalTest.test_catalogue_powershell_et_lecture_binaire) ... ok
+test_integration_preserve_fichier_existant (test_projet.PartageLocalTest.test_integration_preserve_fichier_existant) ... ok
+test_authentification_et_concurrence (test_projet.ProjetTest.test_authentification_et_concurrence) ... ok
+test_commandes_terminal (test_projet.ProjetTest.test_commandes_terminal) ... ok
+test_reception_interrompue (test_projet.ProjetTest.test_reception_interrompue) ... ok
+test_refus_upload (test_projet.ProjetTest.test_refus_upload) ... ok
+test_repartage_apres_depart (test_projet.ProjetTest.test_repartage_apres_depart) ... ok
+test_tri_des_hotes_et_recherche_vide (test_projet.ProjetTest.test_tri_des_hotes_et_recherche_vide) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.835s
+
+OK

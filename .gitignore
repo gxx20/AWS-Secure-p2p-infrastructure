@@ -1,0 +1,46 @@
+# Python caches and virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Terraform local state, plans and configuration
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+tfplan
+*.tfplan
+crash.log
+crash.*.log
+
+# Credentials and deployment certificates
+certs/
+certs-lan/
+certs-aws/
+central-aws.crt
+*.pem
+*.key
+*.p12
+.env
+.env.*
+!.env.example
+.aws/
+
+# Local databases and demonstration files
+*.sqlite*
+demo/
+partage-aws/
+
+# Raw monitoring data: review before publication
+docs/results/cloudwatch-history.json
+docs/results/availability-metrics.json
+
+# Local tooling
+.github/modernize/
+
+# Operating system files
+.DS_Store
+Thumbs.db

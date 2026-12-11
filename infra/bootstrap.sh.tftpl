@@ -1,0 +1,56 @@
+#!/bin/bash
+set -eu
+# Enable remote administration without SSH.
+systemctl enable --now amazon-ssm-agent
+id p2p >/dev/null 2>&1 || useradd --system --no-create-home p2p
+install -d -o p2p -g p2p /var/lib/p2p
+install -d /opt/p2p
+# Install the Python sources embedded by Terraform.
+%{ for name, content in sources ~}
+printf '%s' '${content}' | base64 -d > /opt/p2p/${name}
+%{ endfor ~}
+if [ ! -f /var/lib/p2p/certs/central.crt ]; then
+  runuser -u p2p -- /usr/bin/python3 /opt/p2p/certificat.py 127.0.0.1 /var/lib/p2p/certs
+fi
+# Run the directory under a dedicated, unprivileged user.
+cat > /etc/systemd/system/p2p-directory.service <<'EOF'
+[Unit]
+Description=P2P directory
+After=network.target
+[Service]
+User=p2p
+ExecStart=/usr/bin/python3 /opt/p2p/central.py --hote 127.0.0.1 --port 5000 --base /var/lib/p2p/comptes.sqlite --cert /var/lib/p2p/certs/central.crt --cle /var/lib/p2p/certs/central.key
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/p2p
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
+EOF
+# Publish 0 when the application check fails, otherwise publish 1.
+cat > /opt/p2p/health.sh <<'EOF'
+#!/bin/bash
+value=0
+/usr/bin/python3 /opt/p2p/health.py && value=1
+aws cloudwatch put-metric-data --region '${region}' --namespace IRS/P2P --metric-name DirectoryHealthy --dimensions Lab='${metric_id}' --value "$value"
+EOF
+chmod 755 /opt/p2p/health.sh
+cat > /etc/systemd/system/p2p-health.service <<'EOF'
+[Unit]
+Description=Publish application health
+[Service]
+Type=oneshot
+ExecStart=/opt/p2p/health.sh
+EOF
+cat > /etc/systemd/system/p2p-health.timer <<'EOF'
+[Unit]
+Description=Check P2P directory every minute
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload
+systemctl enable --now p2p-directory.service p2p-health.timer
