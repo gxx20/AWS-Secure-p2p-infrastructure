@@ -565,7 +565,7 @@ The workflow performs:
 No AWS infrastructure is provisioned during these checks,
 and no AWS credentials are required.
 
-The workflow's first execution on GitHub remains to be verified.
+The initial workflow run completed successfully, including all Python tests and Terraform validation checks.
 
 ## Local Testing
 
