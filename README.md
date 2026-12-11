@@ -1,4 +1,3 @@
-cat > README.md <<'EOF'
 # Secure P2P Infrastructure on AWS
 
 Cloud Engineering · Network Infrastructure · Security · Terraform
@@ -685,4 +684,3 @@ Université Paris-Saclay
 
 Areas of interest: Cloud Engineering, Telecommunications,
 Network Infrastructure and Cybersecurity.
-EOF
